@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cursos de Férias – Broadway Lab School</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    :root {
+      --bg-dark: #05030a;
+      --bg-card: #120718;
+      --bg-card-soft: #1b0a24;
+      --accent-pink: #ff3f86;
+      --accent-yellow: #ffd44a;
+      --accent-blue: #4ecbff;
+      --accent-green: #6bff8b;
+      --accent-teal: #26ffe0;
+      --heathers-red: #ff275f;
+      --heathers-green: #2bff8a;
+      --heathers-yellow: #ffe666;
+      --wicked-green: #00ff99;
+      --teen-coral: #ff8a6c;
+      --text-main: #f7f2ff;
+      --text-soft: #c2b4e6;
+      --border-soft: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --shadow-strong: 0 28px 60px rgba(0, 0, 0, 0.85);
+      --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.65);
+      --radius-xl: 32px;
+      --radius-lg: 22px;
+      --radius-pill: 999px;
+      --transition-fast: 0.22s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top, #401565 0, #05030a 50%, #020106 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 28px 12px 40px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1180px;
+      background:
+        radial-gradient(circle at top left, #381041 0, #05030a 55%);
+      border-radius: 40px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: var(--shadow-strong);
+      padding: 26px 22px 30px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* spots de luz de fundo */
+    .page::before,
+    .page::after {
+      content: "";
+      position: absolute;
+      width: 460px;
+      height: 460px;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(3px);
+      opacity: 0.9;
+    }
+    .page::before {
+      top: -160px;
+      left: -80px;
+      background: radial-gradient(circle, rgba(255, 63, 134, 0.22), transparent 70%);
+    }
+    .page::after {
+      top: -200px;
+      right: -120px;
+      background: radial-gradient(circle, rgba(78, 203, 255, 0.22), transparent 70%);
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* TOPO */
+
+    .header {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .header-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(5, 3, 10, 0.85);
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      width: fit-content;
+    }
+
+    .header-kicker-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff3f86, #ffd44a);
+      box-shadow: 0 0 14px rgba(255, 63, 134, 0.9);
+    }
+
+    .header h1 {
+      font-size: 2rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .header h1 span {
+      color: var(--accent-pink);
+    }
+
+    .header p {
+      max-width: 640px;
+      font-size: 0.98rem;
+      color: var(--text-soft);
+      line-height: 1.55;
+    }
+
+    /* HERO animado */
+
+    .hero {
+      margin-top: 16px;
+      margin-bottom: 24px;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      position: relative;
+      min-height: 260px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border-soft);
+      background:
+        radial-gradient(circle at 10% -10%, rgba(255, 63, 134, 0.25), transparent 55%),
+        radial-gradient(circle at 90% -10%, rgba(110, 255, 187, 0.18), transparent 55%),
+        linear-gradient(135deg, #130116, #05030a 60%, #0a0f18 100%);
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.1fr);
+    }
+
+    .hero-left {
+      padding: 20px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-title {
+      font-size: 1.7rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .hero-title span {
+      color: var(--accent-yellow);
+    }
+
+    .hero-subtitle {
+      font-size: 0.95rem;
+      color: var(--text-soft);
+      max-width: 480px;
+      line-height: 1.55;
+    }
+
+    .hero-meta {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+
+    .hero-meta span {
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(9, 4, 18, 0.95);
+      color: var(--text-soft);
+    }
+
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 0 0, rgba(255, 255, 255, 0.12) 0, transparent 48%),
+        linear-gradient(120deg, rgba(255, 63, 134, 0.08), rgba(78, 203, 255, 0.16));
+      mix-blend-mode: screen;
+      opacity: 0.9;
+    }
+
+    .hero-columns {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding: 16px 20px 14px;
+    }
+
+    .hero-panel {
+      border-radius: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background:
+        linear-gradient(150deg, rgba(5, 3, 10, 0.5), rgba(5, 3, 10, 0.96)),
+        radial-gradient(circle at top, rgba(255, 255, 255, 0.12), transparent 65%);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.75);
+      position: relative;
+      overflow: hidden;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 0.78rem;
+    }
+
+    .hero-panel-label {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.7rem;
+      opacity: 0.8;
+      margin-bottom: 6px;
+    }
+
+    .hero-panel-title {
+      font-weight: 700;
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+
+    .hero-panel-tagline {
+      font-size: 0.74rem;
+      color: var(--text-soft);
+      line-height: 1.4;
+    }
+
+    .hero-panel-strip {
+      position: absolute;
+      inset-inline: -40px;
+      height: 4px;
+      top: 0;
+      opacity: 0.9;
+    }
+
+    .hero-panel-strip.heathers {
+      background: linear-gradient(90deg, var(--heathers-green), var(--heathers-yellow), var(--heathers-red));
+    }
+    .hero-panel-strip.teen {
+      background: linear-gradient(90deg, #ffe6a3, var(--teen-coral), #ff54a2);
+    }
+    .hero-panel-strip.wicked {
+      background: linear-gradient(90deg, #c0ffea, var(--wicked-green), #00e0ff);
+    }
+
+    .hero-floating-pill {
+      position: absolute;
+      bottom: 14px;
+      right: 18px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      background: rgba(2, 2, 6, 0.9);
+      font-size: 0.78rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-floating-pill-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ff3f86, #ffd44a);
+      box-shadow: 0 0 10px rgba(255, 63, 134, 0.8);
+    }
+
+    /* TABS */
+
+    .tabs {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab {
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-soft);
+      background: rgba(11, 7, 18, 0.92);
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: var(--text-soft);
+      transition:
+        background var(--transition-fast),
+        border-color var(--transition-fast),
+        transform 0.18s ease,
+        box-shadow 0.18s ease;
+    }
+
+    .tab:hover {
+      transform: translateY(-1px);
+      border-color: rgba(255, 255, 255, 0.35);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.8);
+    }
+
+    .tab.active {
+      color: #120718;
+      font-weight: 600;
+      border-color: transparent;
+      background: linear-gradient(135deg, #ff3f86, #ffd44a);
+    }
+
+    /* SECTION CURSO */
+
+    .course-section {
+      margin-top: 20px;
+      display: none;
+      animation: fadeIn 0.45s ease forwards;
+    }
+
+    .course-section.active {
+      display: block;
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1.15fr);
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-soft);
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .panel h2 {
+      font-size: 1.02rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 10px;
+      color: var(--accent-blue);
+    }
+
+    .panel p {
+      font-size: 0.95rem;
+      color: var(--text-soft);
+      line-height: 1.6;
+    }
+
+    .tags {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.8rem;
+    }
+
+    .tag {
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-soft);
+      background: rgba(10, 5, 18, 0.9);
+      color: var(--text-soft);
+    }
+
+    .tag strong {
+      color: var(--accent-yellow);
+    }
+
+    /* Objetivos tabela */
+
+    .objectives {
+      margin-top: 16px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      background: rgba(8, 3, 16, 0.96);
+    }
+
+    .objectives-header {
+      padding: 8px 12px;
+      display: grid;
+      grid-template-columns: 1.6fr 1.4fr 1.3fr;
+      gap: 10px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      background: linear-gradient(90deg, #ff3f86, #ffd44a);
+      color: #120718;
+    }
+
+    .objectives-body {
+      display: grid;
+      grid-template-columns: 1.6fr 1.4fr 1.3fr;
+      font-size: 0.86rem;
+    }
+
+    .obj-cell {
+      padding: 10px 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      border-right: 1px solid rgba(255, 255, 255, 0.04);
+      color: var(--text-soft);
+    }
+
+    .obj-cell:last-child {
+      border-right: none;
+    }
+
+    .obj-cell strong {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    /* Carrossel de músicas */
+
+    .songs-panel {
+      background: var(--bg-card-soft);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-soft);
+      padding: 16px 16px 14px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .songs-panel h3 {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 8px;
+      color: var(--accent-yellow);
+    }
+
+    .songs-panel p {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      margin-bottom: 10px;
+    }
+
+    .song-carousel {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: radial-gradient(circle at top, rgba(255, 255, 255, 0.08), transparent 60%);
+    }
+
+    .song-track {
+      display: flex;
+      transition: transform 0.4s ease;
+      will-change: transform;
+    }
+
+    .song-slide {
+      min-width: 100%;
+      padding: 14px 14px 16px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.1fr);
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .song-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .song-title span {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin-bottom: 3px;
+    }
+
+    .song-desc {
+      font-size: 0.88rem;
+      color: var(--text-soft);
+      line-height: 1.5;
+    }
+
+    .song-focus {
+      font-size: 0.8rem;
+      border-radius: 14px;
+      padding: 8px 10px;
+      background: rgba(8, 4, 16, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: grid;
+      gap: 4px;
+    }
+
+    .song-focus-row strong {
+      color: var(--accent-blue);
+    }
+
+    .song-nav {
+      position: absolute;
+      inset-inline: 6px;
+      bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .song-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(3, 3, 10, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      cursor: pointer;
+      pointer-events: auto;
+      transition: background var(--transition-fast), transform 0.16s;
+    }
+
+    .song-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-1px);
+    }
+
+    .song-dots {
+      display: flex;
+      gap: 5px;
+      pointer-events: auto;
+    }
+
+    .song-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.28);
+      transition: transform 0.18s, background 0.18s;
+    }
+
+    .song-dot.active {
+      transform: scale(1.25);
+      background: #fff;
+    }
+
+    /* Checkout */
+
+    .checkout {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .checkout h3 {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      margin-bottom: 10px;
+      color: var(--accent-teal);
+    }
+
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .checkout-card {
+      border-radius: 20px;
+      padding: 12px 12px 14px;
+      background: radial-gradient(circle at top, rgba(255, 255, 255, 0.06), transparent 60%),
+        rgba(5, 3, 14, 0.96);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.8);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.88rem;
+    }
+
+    .checkout-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-soft);
+    }
+
+    .checkout-price {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .checkout-note {
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      line-height: 1.45;
+    }
+
+    .checkout-btn {
+      margin-top: 6px;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 7px 10px;
+      border-radius: var(--radius-pill);
+      border: none;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      background: linear-gradient(135deg, #ff3f86, #ffd44a);
+      color: #120718;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.85);
+    }
+
+    .checkout-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+      box-shadow: 0 16px 30px rgba(0, 0, 0, 0.9);
+    }
+
+    .checkout-btn:active {
+      transform: translateY(0);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.9);
+    }
+
+    /* RODAPÉ */
+
+    .footer {
+      margin-top: 26px;
+      font-size: 0.83rem;
+      color: var(--text-soft);
+      opacity: 0.85;
+      line-height: 1.5;
+    }
+
+    /* Responsivo */
+
+    @media (max-width: 950px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+        min-height: 260px;
+      }
+      .hero-right {
+        display: none;
+      }
+      .section-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .checkout-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        padding: 20px 14px 24px;
+        border-radius: 28px;
+      }
+      .header h1 {
+        font-size: 1.5rem;
+      }
+      .hero-title {
+        font-size: 1.4rem;
+      }
+    }
+
+    /* animações */
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <main>
+      <!-- TOPO -->
+      <header class="header">
+        <div class="header-kicker">
+          <span class="header-kicker-dot"></span>
+          Cursos de Férias · Teatro Musical
+        </div>
+        <h1>Cursos de Férias – <span>Broadway Lab School</span></h1>
+        <p>
+          Programas intensivos de uma semana em janeiro, para adolescentes e adultos
+          que querem viver o teatro musical na prática: canto, dança e interpretação,
+          em turmas guiadas e acolhedoras, com pocket show ao final de cada módulo.
+        </p>
+      </header>
+
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-left">
+          <div class="hero-title">
+            Janeiro inteiro de <span>teatro musical</span>, em três universos diferentes.
+          </div>
+          <p class="hero-subtitle">
+            Escolha a sua semana (ou faça as três): mergulhe no caos ácido de
+            <strong>Heathers</strong>, na praia vintage de <strong>Teen Beach Movie</strong> e na
+            magia verde de <strong>Wicked</strong>, sempre integrando canto, cena e coreografia.
+          </p>
+          <div class="hero-meta">
+            <span>Segunda a sexta · 3 horas por dia</span>
+            <span>Adolescentes: 14h às 17h · Adultos: 18h às 21h</span>
+            <span>Pocket show ao final de cada semana</span>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="hero-grid"></div>
+          <div class="hero-columns">
+            <div class="hero-panel">
+              <div class="hero-panel-strip heathers"></div>
+              <div class="hero-panel-label">12 a 16/01</div>
+              <div class="hero-panel-title">Heathers – Curso de Férias</div>
+              <div class="hero-panel-tagline">
+                High school caótica, harmonia em grupo, atitude em cena e
+                números marcantes como <strong>Beautiful</strong>, <strong>Candy Store</strong> e
+                <strong>Dead Girl Walking</strong>.
+              </div>
+            </div>
+            <div class="hero-panel">
+              <div class="hero-panel-strip teen"></div>
+              <div class="hero-panel-label">19 a 23/01</div>
+              <div class="hero-panel-title">Teen Beach Movie – Curso de Férias</div>
+              <div class="hero-panel-tagline">
+                Praia, surf e rock’n’roll em clima Disney Channel, com coreos
+                cheias de energia em <strong>Cruisin' for a Bruisin'</strong>,
+                <strong>Falling for Ya</strong> e <strong>Surf Crazy</strong>.
+              </div>
+            </div>
+            <div class="hero-panel">
+              <div class="hero-panel-strip wicked"></div>
+              <div class="hero-panel-label">26 a 30/01</div>
+              <div class="hero-panel-title">Wicked – Curso de Férias</div>
+              <div class="hero-panel-tagline">
+                O universo esmeralda de Oz como laboratório vocal e dramático,
+                com foco em <strong>Sem Perdão à Bruxa</strong>,
+                <strong>Desafiar a Gravidade</strong> e <strong>Tudo Mudou</strong>.
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-floating-pill">
+            <span class="hero-floating-pill-dot"></span>
+            Matrículas por semana ou pacote completo
+          </div>
+        </div>
+      </section>
+
+      <!-- TABS -->
+      <nav class="tabs">
+        <button class="tab active" data-course-tab="heathers">
+          12 a 16/01 · Heathers – Curso de Férias
+        </button>
+        <button class="tab" data-course-tab="teen">
+          19 a 23/01 · Teen Beach Movie – Curso de Férias
+        </button>
+        <button class="tab" data-course-tab="wicked">
+          26 a 30/01 · Wicked – Curso de Férias
+        </button>
+      </nav>
+
+      <!-- SECTION HEATHERS -->
+      <section class="course-section active" data-course="heathers">
+        <div class="section-grid">
+          <article class="panel reveal">
+            <h2>Heathers – objetivos gerais e específicos</h2>
+            <p>
+              Na semana de Heathers, usamos o universo ácido do colégio Westerberg como
+              laboratório para trabalhar ensemble, atitude e resistência vocal. As
+              aulas integram canto, cena e coreografia a partir de três números:
+              <strong>Beautiful</strong>, <strong>Candy Store</strong> e
+              <strong>Dead Girl Walking</strong>.
+            </p>
+
+            <div class="tags">
+              <span class="tag"><strong>Nível:</strong> iniciante ao intermediário</span>
+              <span class="tag"><strong>Idade:</strong> adolescentes e adultos</span>
+              <span class="tag"><strong>Eixos:</strong> canto · cena · coreografia</span>
+            </div>
+
+            <div class="objectives">
+              <div class="objectives-header">
+                <div>Objetivo geral</div>
+                <div>Objetivos específicos</div>
+                <div>Resultados esperados</div>
+              </div>
+              <div class="objectives-body">
+                <div class="obj-cell">
+                  Construir uma experiência completa de teatro musical a partir de
+                  Heathers, desenvolvendo presença de palco, escuta em grupo e
+                  clareza de personagem em cenas cantadas.
+                </div>
+                <div class="obj-cell">
+                  <strong>Canto:</strong> projeção, apoio e afinação em harmonia. <br />
+                  <strong>Cena:</strong> atitude, status e relação entre personagens. <br />
+                  <strong>Coreografia:</strong> marcação de espaço, coordenação e
+                  segurança em movimento.
+                </div>
+                <div class="obj-cell">
+                  Mais confiança para enfrentar audições e apresentações, maior
+                  consciência corporal em cena, domínio básico da linguagem de
+                  teatro musical e experiência prática de ensemble.
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <aside class="songs-panel reveal">
+            <h3>Repertório da semana – Heathers</h3>
+            <p>
+              O carrossel abaixo mostra, música por música, como cada número será
+              trabalhado em canto, cena e coreografia ao longo dos cinco dias.
+            </p>
+
+            <div class="song-carousel" data-carousel="heathers">
+              <div class="song-track">
+                <!-- Beautiful -->
+                <div class="song-slide">
+                  <div>
+                    <div class="song-title">
+                      <span>Música 1</span>
+                      Beautiful
+                    </div>
+                    <p class="song-desc">
+                      Porta de entrada para o universo da escola. Trabalhamos
+                      entradas de ensemble, marcação rítmica, projeção em grupo
+                      e entendimento de texto falado e cantado.
+                    </p>
+                  </div>
+                  <div class="song-focus">
+                    <div class="song-focus-row">
+                      <strong>Canto:</strong> uníssono, divisão simples de vozes,
+                      apoio e articulação clara.
+                    </div>
+                    <div class="song-focus-row">
+                      <strong>Cena:</strong> apresentação do universo escolar,
+                      tipos de alunos e dinâmica de grupo.
+                    </div>
+                    <div class="song-focus-row">
+                      <strong>Coreografia:</strong> deslocamentos em grupo,
+                      formações e uso de níveis de palco.
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Candy Store -->
+                <div class="song-slide">
+                  <div>
+                    <div class="song-title">
+                      <span>Música 2</span>
+                      Candy Store
+                    </div>
+                    <p class="song-desc">
+                      Focada em status e atitude. A música explora postura, olhar,
+                      precisão de gestos e ritmo mais rápido, com texto afiado e
+                      energia de liderança.
+                    </p>
+                  </div>
+                  <div class="song-focus">
+                    <div class="song-focus-row">
+                      <strong>Canto:</strong> ritmo, dicção rápida, apoio em região
+                      de mix e ataques seguros.
+                    </div>
+                    <div class="song-focus-row">
+                      <strong>Cena:</strong> jogo de poder entre personagens e
+                      construção da figura das Heathers.
+                    </div>
+                    <div class="song-focus-row">
+                      <strong>Coreografia:</strong> gestos marcados, transições
+                      limpas e ocupação do espaço com segurança.
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Dead Girl Walking -->
+                <div class="song-slide">
+                  <div>
+                    <div class="song-title">
+                      <span>Música 3</span>
+                      Dead Girl Walking
+                    </div>
+                    <p class="song-desc">
+                      Número de alta intensidade emocional e física. Trabalhamos
+                      continuidade de movimento, mudança de estados emocionais e
+                      resistência vocal sem perder apoio e afinação.
+                    </p>
+                  </div>
+                  <div class="song-focus">
+                    <div class="song-focus-row">
+                      <strong>Canto:</strong> extensão, dinâmica, sustentação de
+                      frases e consistência de timbre.
+                    </div>
+                    <div class="song-focus-row">
+                      <strong>Cena:</strong> urgência, vulnerabilidade e tomada de
+                      decisão em tempo real.
+                    </div>
+                    <div class="song-focus-row">
+                      <strong>Coreografia:</strong> movimentação contínua com
+                      intenção clara, sem perder o controle técnico.
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="song-nav">
+                <button class="song-btn" data-dir="prev">‹</button>
+                <div class="song-dots"></div>
+                <button class="song-btn" data-dir="next">›</button>
+              </div>
+            </div>
+
+            <div class="checkout">
+              <h3>Inscrições – Heathers</h3>
+              <div class="checkout-grid">
+                <div class="checkout-card">
+                  <div class="checkout-label">Uma semana</div>
+                  <div class="checkout-price">R$ 450</div>
+                  <div class="checkout-note">
+                    Participação em uma semana de curso de férias, com pocket show
+                    ao final do módulo escolhido.
+                  </div>
+                  <a class="checkout-btn"
+                     href="#LINK_CHECKOUT_HEATHERS_SEMANA"
+                     target="_blank">
+                    Fazer matrícula
+                  </a>
+                </div>
+
+                <div class="checkout-card">
+                  <div class="checkout-label">Duas semanas</div>
+                  <div class="checkout-price">R$ 570</div>
+                  <div class="checkout-note">
+                    Para quem deseja combinar Heathers com outro módulo
+                    (Teen Beach ou Wicked) com desconto progressivo.
+                  </div>
+                  <a class="checkout-btn"
+                     href="#LINK_CHECKOUT_HEATHERS_DUAS"
+                     target="_blank">
+                    Escolher 2 semanas
+                  </a>
+                </div>
+
+                <div class="checkout-card">
+                  <div class="checkout-label">Pacote completo</div>
+                  <div class="checkout-price">R$ 680</div>
+                  <div class="checkout-note">
+                    Três semanas de imersão (Heathers, Teen Beach Movie e Wicked),
+                    com participação em todos os pocket shows.
+                  </div>
+                  <a class="checkout-btn"
+                     href="#LINK_CHECKOUT_HEATHERS_PACOTE"
+                     target="_blank">
+                    Fazer pacote 3 semanas
+                  </a>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- SECTION TEEN BEACH -->
+      <section class="course-section" data-course="teen">
+        <div class="section-grid">
+          <article class="panel reveal">
+            <h2>Teen Beach Movie – objetivos</h2>
+            <p>
+              A semana de Teen Beach Movie trabalha energia de ensemble, clima
+              praiano e sincronização em coreografias em grupo, com forte foco em
+              ritmo, memória coreográfica e canto pop com pegada Disney.
+            </p>
+
+            <div class="tags">
+              <span class="tag"><strong>Clima:</strong> praia, surf, rock e coreos em grupo</span>
+              <span class="tag"><strong>Repertório:</strong> Cruisin' for a Bruisin' · Falling for Ya · Surf Crazy</span>
+            </div>
+
+            <div class="objectives">
+              <div class="objectives-header">
+                <div>Objetivo geral</div>
+                <div>Objetivos específicos</div>
+                <div>Resultados esperados</div>
+              </div>
+              <div class="objectives-body">
+                <div class="obj-cell">
+                  Desenvolver segurança para cantar e dançar ao mesmo tempo,
+                  em músicas animadas e com grande interação de grupo.
+                </div>
+                <div class="obj-cell">
+                  <strong>Canto:</strong> estilo pop/rock limpo, projeção e
+                  afinação em movimento. <br />
+                  <strong>Cena:</strong> espontaneidade, humor e jogo de cena. <br />
+                  <strong>Coreografia:</strong> coordenação, memória de sequências
+                  e limpeza de linhas.
+                </div>
+                <div class="obj-cell">
+                  Sensação de “show pronto”, com coreos marcantes, maior fôlego
+                  físico e musicalidade aplicada ao corpo inteiro.
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <aside class="songs-panel reveal">
+            <h3>Repertório da semana – Teen Beach Movie</h3>
+            <p>
+              O carrossel apresenta como cada música será usada como base para
+              os estudos de canto, cena e movimento.
+            </p>
+
+            <div class="song-carousel" data-carousel="teen">
+              <div class="song-track">
+                <!-- Cruisin -->
+                <div class="song-slide">
+                  <div>
+                    <div class="song-title">
+                      <span>Música 1</span>
+                      Cruisin' for a Bruisin'
+                    </div>
+                    <p class="song-desc">
+                      Número de rock mais agressivo, ideal para trabalhar energia
+                      alta, sincronização de coreografia e presença de palco.
+                    </p>
+                  </div>
+                  <div class="song-focus">
+                    <div class="song-focus-row">
+                      <strong>Canto:</strong> ataque definido, apoio firme e
+                      projeção segura em região média.
+                    </div>
+                    <div class="song-focus-row">
+                      <strong>Cena:</strong> atitude, disputa divertida e jogo com o grupo.
+                    </div>
+                    <div class="song-focus-row">
+                      <strong>Coreografia:</strong> movimentos marcados e acentos
+                      musicais bem definidos.
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Falling for Ya -->
+                <div class="song-slide">
+                  <div>
+                    <div class="song-title">
+                      <span>Música 2</span>
+                      Falling for Ya
+                    </div>
+                    <p class="song-desc">
+                      Número mais romântico e performático, perfeito para trabalhar
+                      expressão facial, musicalidade e leveza de movimento.
+                    </p>
+                  </div>
+                  <div class="song-focus">
+                    <div class="song-focus-row">
+                      <strong>Canto:</strong> fraseado mais suave, vibrato controlado
+                      e afinação em intervalos melódicos.
+                    </div>
+                    <div class="song-focus-row">
+                      <strong>Cena:</strong> relação, flerte e contação de história.
+                    </div>
+                    <div class="song-focus-row">
+                      <strong>Coreografia:</strong> marcações mais fluidas, foco
+                      em braços e postura.
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Surf Crazy -->
+                <div class="song-slide">
+                  <div>
+                    <div class="song-title">
+                      <span>Música 3</span>
+                      Surf Crazy
+                    </div>
+                    <p class="song-desc">
+                      Número de ensemble com clima de praia, usado para consolidar
+                      tudo: foco em grupo, energia contínua e diversão.
+                    </p>
+                  </div>
+                  <div class="song-focus">
+                    <div class="song-focus-row">
+                      <strong>Canto:</strong> canto em grupo, entradas em bloco
+                      e refrões fortes.
+                    </div>
+                    <div class="song-focus-row">
+                      <strong>Cena:</strong> festa na praia, clima de celebração
+                      e jogo com o público.
+                    </div>
+                    <div class="song-focus-row">
+                      <strong>Coreografia:</strong> deslocamentos, transições e
+                      manutenção de energia do início ao fim.
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="song-nav">
+                <button class="song-btn" data-dir="prev">‹</button>
+                <div class="song-dots"></div>
+                <button class="song-btn" data-dir="next">›</button>
+              </div>
+            </div>
+
+            <div class="checkout">
+              <h3>Inscrições – Teen Beach Movie</h3>
+              <div class="checkout-grid">
+                <div class="checkout-card">
+                  <div class="checkout-label">Uma semana</div>
+                  <div class="checkout-price">R$ 450</div>
+                  <div class="checkout-note">
+                    Módulo completo de Teen Beach Movie, com pocket show de
+                    encerramento para família e amigos.
+                  </div>
+                  <a class="checkout-btn"
+                     href="#LINK_CHECKOUT_TEEN_SEMANA"
+                     target="_blank">
+                    Fazer matrícula
+                  </a>
+                </div>
+                <div class="checkout-card">
+                  <div class="checkout-label">Duas semanas</div>
+                  <div class="checkout-price">R$ 570</div>
+                  <div class="checkout-note">
+                    Combinação com Heathers ou Wicked, garantindo desconto
+                    para quem quer ficar mais tempo em cena.
+                  </div>
+                  <a class="checkout-btn"
+                     href="#LINK_CHECKOUT_TEEN_DUAS"
+                     target="_blank">
+                    Escolher 2 semanas
+                  </a>
+                </div>
+                <div class="checkout-card">
+                  <div class="checkout-label">Pacote completo</div>
+                  <div class="checkout-price">R$ 680</div>
+                  <div class="checkout-note">
+                    Três semanas de curso de férias (Heathers + Teen Beach +
+                    Wicked), com três pocket shows.
+                  </div>
+                  <a class="checkout-btn"
+                     href="#LINK_CHECKOUT_TEEN_PACOTE"
+                     target="_blank">
+                    Fazer pacote 3 semanas
+                  </a>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- SECTION WICKED -->
+      <section class="course-section" data-course="wicked">
+        <div class="section-grid">
+          <article class="panel reveal">
+            <h2>Wicked – objetivos</h2>
+            <p>
+              Na semana de Wicked, trabalhamos técnica vocal mais exigente e
+              construção dramática aprofundada, usando números marcantes como
+              <strong>Sem Perdão à Bruxa</strong>, <strong>Desafiar a Gravidade</strong>
+              e <strong>Tudo Mudou</strong> como base de estudo.
+            </p>
+
+            <div class="tags">
+              <span class="tag"><strong>Foco:</strong> potência vocal, interpretação e relação em cena</span>
+              <span class="tag"><strong>Estilo:</strong> musical contemporâneo de grande porte</span>
+            </div>
+
+            <div class="objectives">
+              <div class="objectives-header">
+                <div>Objetivo geral</div>
+                <div>Objetivos específicos</div>
+                <div>Resultados esperados</div>
+              </div>
+              <div class="objectives-body">
+                <div class="obj-cell">
+                  Aprofundar técnica vocal e interpretação em repertório mais
+                  desafiador, explorando contraste entre personagens e relação
+                  em cena.
+                </div>
+                <div class="obj-cell">
+                  <strong>Canto:</strong> extensão, mix, belting saudável e
+                  controle de dinâmica. <br />
+                  <strong>Cena:</strong> construção de arco, conflito e empatia. <br />
+                  <strong>Coreografia:</strong> marcações mais sutis, com foco
+                  em intenção e presença.
+                </div>
+                <div class="obj-cell">
+                  Maior preparo para audições de musicais long-run, consciência
+                  do próprio instrumento e leitura mais madura de cena.
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <aside class="songs-panel reveal">
+            <h3>Repertório da semana – Wicked</h3>
+            <p>
+              Cada música do carrossel abaixo foca em um aspecto diferente:
+              coro de abertura, grande virada e dueto emocional.
+            </p>
+
+            <div class="song-carousel" data-carousel="wicked">
+              <div class="song-track">
+                <!-- Sem Perdão à Bruxa -->
+                <div class="song-slide">
+                  <div>
+                    <div class="song-title">
+                      <span>Música 1</span>
+                      Sem Perdão à Bruxa
+                    </div>
+                    <p class="song-desc">
+                      Número de abertura em ensemble, ideal para trabalhar coro,
+                      divisão de vozes e ambientação do mundo de Oz.
+                    </p>
+                  </div>
+                  <div class="song-focus">
+                    <div class="song-focus-row">
+                      <strong>Canto:</strong> harmonia em grupo, entradas
+                      sincronizadas e projeção equilibrada.
+                    </div>
+                    <div class="song-focus-row">
+                      <strong>Cena:</strong> construção de atmosfera, narração
+                      coletiva e criação de imagens de palco.
+                    </div>
+                    <div class="song-focus-row">
+                      <strong>Coreografia:</strong> marcações limpas, movimentos
+                      em bloco e uso de níveis.
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Desafiar a Gravidade -->
+                <div class="song-slide">
+                  <div>
+                    <div class="song-title">
+                      <span>Música 2</span>
+                      Desafiar a Gravidade
+                    </div>
+                    <p class="song-desc">
+                      Grande virada de Elphaba, trabalhando potência vocal,
+                      presença e entrega emocional em clímax dramático.
+                    </p>
+                  </div>
+                  <div class="song-focus">
+                    <div class="song-focus-row">
+                      <strong>Canto:</strong> mix e belting saudável, sustentação
+                      de notas e controle de respiração.
+                    </div>
+                    <div class="song-focus-row">
+                      <strong>Cena:</strong> decisão, ruptura e liberdade.
+                    </div>
+                    <div class="song-focus-row">
+                      <strong>Coreografia:</strong> deslocamentos fortes, gestos
+                      amplos e uso expressivo do espaço.
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Tudo Mudou -->
+                <div class="song-slide">
+                  <div>
+                    <div class="song-title">
+                      <span>Música 3</span>
+                      Tudo Mudou
+                    </div>
+                    <p class="song-desc">
+                      Dueto focado na relação entre personagens, ideal para
+                      trabalhar escuta, respiração conjunta e fraseado sensível.
+                    </p>
+                  </div>
+                  <div class="song-focus">
+                    <div class="song-focus-row">
+                      <strong>Canto:</strong> blend de vozes, afinação em
+                      intervalos e dinâmica mais suave.
+                    </div>
+                    <div class="song-focus-row">
+                      <strong>Cena:</strong> amizade, despedida e reconciliação.
+                    </div>
+                    <div class="song-focus-row">
+                      <strong>Coreografia:</strong> marcações mínimas, com foco
+                      na verdade da cena e na conexão entre parceiros.
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="song-nav">
+                <button class="song-btn" data-dir="prev">‹</button>
+                <div class="song-dots"></div>
+                <button class="song-btn" data-dir="next">›</button>
+              </div>
+            </div>
+
+            <div class="checkout">
+              <h3>Inscrições – Wicked</h3>
+              <div class="checkout-grid">
+                <div class="checkout-card">
+                  <div class="checkout-label">Uma semana</div>
+                  <div class="checkout-price">R$ 450</div>
+                  <div class="checkout-note">
+                    Imersão completa em Wicked, com foco técnico e dramático e
+                    pocket show ao final da semana.
+                  </div>
+                  <a class="checkout-btn"
+                     href="#LINK_CHECKOUT_WICKED_SEMANA"
+                     target="_blank">
+                    Fazer matrícula
+                  </a>
+                </div>
+                <div class="checkout-card">
+                  <div class="checkout-label">Duas semanas</div>
+                  <div class="checkout-price">R$ 570</div>
+                  <div class="checkout-note">
+                    Combinação com Heathers ou Teen Beach, permitindo aprofundar
+                    em dois estilos diferentes.
+                  </div>
+                  <a class="checkout-btn"
+                     href="#LINK_CHECKOUT_WICKED_DUAS"
+                     target="_blank">
+                    Escolher 2 semanas
+                  </a>
+                </div>
+                <div class="checkout-card">
+                  <div class="checkout-label">Pacote completo</div>
+                  <div class="checkout-price">R$ 680</div>
+                  <div class="checkout-note">
+                    As três semanas de cursos de férias, com acesso total ao
+                    repertório e aos três pocket shows.
+                  </div>
+                  <a class="checkout-btn"
+                     href="#LINK_CHECKOUT_WICKED_PACOTE"
+                     target="_blank">
+                    Fazer pacote 3 semanas
+                  </a>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- RODAPÉ -->
+      <footer class="footer">
+        Os Cursos de Férias da Broadway Lab School são pensados para que qualquer
+        pessoa que goste de cantar, dançar ou atuar possa experimentar o teatro
+        musical em um ambiente criativo, seguro e organizado. Em cada semana, o
+        pocket show final funciona como síntese do processo: mais do que um
+        espetáculo, é um registro do caminho percorrido em sala.
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // Tabs
+    const tabs = document.querySelectorAll(".tab");
+    const sections = document.querySelectorAll(".course-section");
+
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        const target = tab.getAttribute("data-course-tab");
+
+        tabs.forEach(t => t.classList.remove("active"));
+        sections.forEach(sec => {
+          sec.classList.toggle("active", sec.getAttribute("data-course") === target);
+        });
+
+        tab.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    // Carrosséis
+    function initCarousel(carouselEl) {
+      const track = carouselEl.querySelector(".song-track");
+      const slides = Array.from(carouselEl.querySelectorAll(".song-slide"));
+      const btnPrev = carouselEl.querySelector('[data-dir="prev"]');
+      const btnNext = carouselEl.querySelector('[data-dir="next"]');
+      const dotsContainer = carouselEl.querySelector(".song-dots");
+
+      let index = 0;
+
+      slides.forEach((_, i) => {
+        const dot = document.createElement("div");
+        dot.className = "song-dot" + (i === 0 ? " active" : "");
+        dot.addEventListener("click", () => goTo(i));
+        dotsContainer.appendChild(dot);
+      });
+
+      const dots = Array.from(dotsContainer.children);
+
+      function update() {
+        track.style.transform = `translateX(-${index * 100}%)`;
+        dots.forEach((d, i) => d.classList.toggle("active", i === index));
+      }
+
+      function goTo(i) {
+        index = (i + slides.length) % slides.length;
+        update();
+      }
+
+      btnPrev.addEventListener("click", () => goTo(index - 1));
+      btnNext.addEventListener("click", () => goTo(index + 1));
+
+      update();
+    }
+
+    document.querySelectorAll(".song-carousel").forEach(initCarousel);
+
+    // Animação de entrada (reveal)
+    const reveals = document.querySelectorAll(".reveal");
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
